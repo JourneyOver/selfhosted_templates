@@ -1,5 +1,5 @@
 {
-  "name": "TwitchDropsMiner",
+  "name": "grubdrops",
   "description": "Automated Twitch Drops miner that watches eligible streams and claims in-game rewards without manual interaction.",
   "version": "1.0.0",
   "author": "JourneyOver",

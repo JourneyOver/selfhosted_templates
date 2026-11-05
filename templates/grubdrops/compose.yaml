@@ -1,0 +1,22 @@
+services:
+
+  grubdrops:
+    image: ghcr.io/aalejandrofer/grubdrops:latest
+    container_name: grubdrops
+    hostname: grubdrops
+    restart: unless-stopped
+    networks:
+      - bunni_network
+    environment:
+      - TZ=${TZ}
+      - GRUB_SECURE_COOKIES=${GRUB_SECURE_COOKIES}
+    volumes:
+      - /mnt/Docker/Apps/GrubDrops:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - 20046:8080
+
+networks:
+  bunni_network:
+    external: true

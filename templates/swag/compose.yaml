@@ -52,7 +52,7 @@ services:
       - "com.centurylinklabs.watchtower.depends-on=postgres"
 
   swag:
-    image: lscr.io/linuxserver/swag:5.8.0-ls487
+    image: lscr.io/linuxserver/swag:5.8.0-ls495
     container_name: swag
     hostname: swag
     restart: unless-stopped
@@ -76,6 +76,7 @@ services:
       - SUBDOMAINS=${SUBDOMAINS}
       - EMAIL=${EMAIL}
       - DOCKER_MODS=${DOCKER_MODS}
+      - DOCKER_MODS_FORCE_REGISTRY=true
       - SWAG_AUTORELOAD=${SWAG_AUTORELOAD}
       - ONLY_SUBDOMAINS=false
       - EXTRA_DOMAINS=${EXTRA_DOMAINS}

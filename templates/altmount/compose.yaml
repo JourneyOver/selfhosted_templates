@@ -4,7 +4,7 @@ volumes:
 services:
 
   altmount:
-    image: ghcr.io/drondeseries/altmount:dev_20261012-1839 # https://github.com/drondeseries/altmount/commit/7200c4b2b1b365c8d733ea60ea5a59de157af0c9
+    image: ghcr.io/drondeseries/altmount:dev # https://github.com/drondeseries/altmount/commit/a31b1058d723e4374787ada4d81fb04768734ff0
     container_name: altmount
     hostname: altmount
     restart: unless-stopped
