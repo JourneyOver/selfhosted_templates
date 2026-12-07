@@ -17,10 +17,9 @@ services:
       - TZ=${TZ}
       - KOMETA_NO_COUNTDOWN=${KOMETA_NO_COUNTDOWN}
     volumes:
-      - /mnt/Docker/Apps/Kometa/config:/config
-      - /mnt/Docker/Apps/Kometa/data:/data:ro
-      - /mnt/Docker/Apps/Kometa/assets:/assets:ro
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/Kometa/config:/config
+      - /mnt/Nova/Kometa/data:/data:ro
+      - /mnt/Nova/Kometa/assets:/assets:ro
       - /etc/localtime:/etc/localtime:ro
 
   imagemaid:
@@ -35,9 +34,8 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
     volumes:
-      - /mnt/Docker/Apps/Imagemaid:/config
-      - "/mnt/Docker/Apps/Plex/Library/Application Support/Plex Media Server:/plex"
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/Imagemaid:/config
+      - "/mnt/Nova/Plex/Library/Application Support/Plex Media Server:/plex"
       - /etc/localtime:/etc/localtime:ro
 
 networks:

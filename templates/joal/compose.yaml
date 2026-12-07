@@ -17,8 +17,7 @@ services:
       - joal.ui.path.prefix=${JOAL_PATH_PREFIX}
       - joal.ui.secret-token=${JOAL_SECRET_TOKEN}
     volumes:
-      - /mnt/Docker/Apps/Joal:/data
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/Joal:/data
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 20026:20026

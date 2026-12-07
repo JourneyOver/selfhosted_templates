@@ -12,8 +12,7 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
     volumes:
-      - /mnt/Docker/Apps/OpenGist:/opengist
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/OpenGist:/opengist
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 22036:6157

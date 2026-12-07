@@ -13,9 +13,8 @@ services:
       - TZ=${TZ}
       - RUN_EVERY=${RUN_EVERY}
     volumes:
-      - /mnt/Docker/Apps/SteamGiftsBot/config:/config
-      - /mnt/Docker/Apps/SteamGiftsBot/logs:/logs
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/SteamGiftsBot/config:/config
+      - /mnt/Nova/SteamGiftsBot/logs:/logs
       - /etc/localtime:/etc/localtime:ro
 
 networks:

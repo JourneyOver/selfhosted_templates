@@ -13,8 +13,7 @@ services:
       - TZ=${TZ}
       - DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/dockhand
     volumes:
-      - /mnt/Docker/Apps/Dockhand:/app/data
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/Dockhand:/app/data
       - /etc/localtime:/etc/localtime:ro
       - /var/run/docker.sock:/var/run/docker.sock
     ports:

@@ -12,9 +12,8 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
     volumes:
-      - /mnt/Docker/Apps/Wallos/db:/var/www/html/db
-      - /mnt/Docker/Apps/Wallos/logos:/var/www/html/images/uploads/logos
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/Wallos/db:/var/www/html/db
+      - /mnt/Nova/Wallos/logos:/var/www/html/images/uploads/logos
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 24036:80

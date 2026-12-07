@@ -14,8 +14,7 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
     volumes:
-      - /mnt/Docker/Apps/Authelia:/config
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/Authelia:/config
       - /etc/localtime:/etc/localtime:ro
     labels:
       - "com.centurylinklabs.watchtower.depends-on=postgres"
@@ -35,11 +34,12 @@ services:
       - CUSTOM_HOSTNAME=crowdsec
       - BOUNCER_KEY_swag=${CROWDSEC_API_KEY}
     volumes:
-      - /mnt/Docker/Apps/Crowdsec/config:/etc/crowdsec:rw
-      - /mnt/Docker/Apps/Crowdsec/data:/var/lib/crowdsec/data:rw
-      - /mnt/Docker/Apps/Swag/config/log/nginx:/var/log/swag:ro
-      - /mnt/Docker/Apps/Authelia/authelia.log:/var/log/Authelia.log:ro
+      - /mnt/Nova/Crowdsec/config:/etc/crowdsec:rw
+      - /mnt/Nova/Crowdsec/data:/var/lib/crowdsec/data:rw
+      - /mnt/Nova/Swag/config/log/nginx:/var/log/swag:ro
+      - /mnt/Nova/Authelia/authelia.log:/var/log/Authelia.log:ro
       - /var/log:/var/log/host:ro
+      - /etc/localtime:/etc/localtime:ro
     security_opt:
       - no-new-privileges=true
     healthcheck:
@@ -52,7 +52,7 @@ services:
       - "com.centurylinklabs.watchtower.depends-on=postgres"
 
   swag:
-    image: lscr.io/linuxserver/swag:5.8.0-ls495
+    image: lscr.io/linuxserver/swag:5.10.0-ls504
     container_name: swag
     hostname: swag
     restart: unless-stopped
@@ -89,11 +89,10 @@ services:
       - CROWDSEC_MODE=${CROWDSEC_MODE}
       - CROWDSEC_F2B_DISABLE=true
     volumes:
-      - /mnt/Docker/Apps/Swag/config:/config
-      - /mnt/Docker/Apps/Swag/custom-cont-init.d:/custom-cont-init.d
-      - /mnt/Docker/Apps/Swag/cont-init.d:/etc/cont-init.d
-      - /mnt/Docker/Apps/Authelia/authelia.log:/authelia/authelia.log:ro
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/Swag/config:/config
+      - /mnt/Nova/Swag/custom-cont-init.d:/custom-cont-init.d
+      - /mnt/Nova/Swag/cont-init.d:/etc/cont-init.d
+      - /mnt/Nova/Authelia/authelia.log:/authelia/authelia.log:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 80:80
@@ -114,9 +113,8 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
     volumes:
-      - /mnt/Docker/Apps/DDClient/config:/config
-      - /mnt/Docker/Apps/DDClient/get-my-ip.sh:/usr/local/bin/get-my-ip.sh
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/DDClient/config:/config
+      - /mnt/Nova/DDClient/get-my-ip.sh:/usr/local/bin/get-my-ip.sh
       - /etc/localtime:/etc/localtime:ro
 
 networks:

@@ -12,9 +12,8 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
     volumes:
-      - /mnt/Docker/Apps/AdGuardHome/config:/opt/adguardhome/conf
-      - /mnt/Docker/Apps/AdGuardHome/work:/opt/adguardhome/work
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/AdGuardHome/config:/opt/adguardhome/conf
+      - /mnt/Nova/AdGuardHome/work:/opt/adguardhome/work
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 53:53/tcp
@@ -42,8 +41,7 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
     volumes:
-      - /mnt/Docker/Apps/AdGuardHomeSync:/config
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/AdGuardHomeSync:/config
       - /etc/localtime:/etc/localtime:ro
 
 networks:

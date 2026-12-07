@@ -1,35 +1,46 @@
 volumes:
-  flaresolverr:
+  trawl-metrics:
+    name: trawl-metrics
   sonarr-custom-cont-init:
+    name: sonarr-custom-cont-init
+    external: true
   sonarr-cont-init:
+    name: sonarr-cont-init
+    external: true
 
 services:
 
-  flaresolverr:
-    image: ghcr.io/flaresolverr/flaresolverr:latest
-    container_name: flaresolverr
-    hostname: flaresolverr
+  trawl:
+    image: ghcr.io/germondai/trawl:1.13.0
+    container_name: trawl
+    hostname: trawl
     restart: unless-stopped
     networks:
       - bunni_network
+    shm_size: 1gb
     environment:
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ}
+      - SESSION_CACHE_DRIVER=${SESSION_CACHE_DRIVER}
+      - BROWSER_POOL_SIZE=${BROWSER_POOL_SIZE}
+      - METRICS_DASHBOARD_ENABLED=${METRICS_DASHBOARD_ENABLED}
+      - MCP_ENABLED=${MCP_ENABLED}
     volumes:
-      - flaresolverr:/config
+      - trawl-metrics:/data/metrics
+      - /etc/localtime:/etc/localtime:ro
     ports:
-      - 20019:8191
+      - 21039:8191
 
   prowlarr:
-    image: ghcr.io/actuallyevan/prowlarr:latest
+    image: lscr.io/linuxserver/prowlarr:develop
     container_name: prowlarr
     hostname: prowlarr
     restart: unless-stopped
     networks:
       - bunni_network
     depends_on:
-      flaresolverr:
+      trawl:
         condition: service_started
         required: true
     environment:
@@ -37,12 +48,8 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
       - UMASK_SET=002
-      - CACHE_TTL_MINS=10
-      - ENABLE_DOWNLOAD_CACHE=false
-      - DOWNLOAD_CACHE_MAX_SIZE_MB=1000
     volumes:
-      - /mnt/Docker/Apps/Prowlarr:/config
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/Prowlarr:/config
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 20049:9696
@@ -56,7 +63,7 @@ services:
       - "com.centurylinklabs.watchtower.depends-on=postgres"
 
   radarr:
-    image: ghcr.io/actuallyevan/radarr:latest
+    image: lscr.io/linuxserver/radarr:develop
     container_name: radarr
     hostname: radarr
     restart: unless-stopped
@@ -70,14 +77,11 @@ services:
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ}
-      - IMPROVE_QUEUE_RESPONSIVENESS=true
-      - DISABLE_MEDIA_COVER_CACHE=true
       - UMASK_SET=002
     volumes:
-      - /mnt/Docker/Apps/Radarr:/config
+      - /mnt/Nova/Radarr:/config
       - /mnt/Abyss:/data:rslave
       - /altmount:/altmount:rslave
-      - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 20023:7878
@@ -91,7 +95,7 @@ services:
       - "com.centurylinklabs.watchtower.depends-on=postgres"
 
   radarranime:
-    image: ghcr.io/actuallyevan/radarr:latest
+    image: lscr.io/linuxserver/radarr:develop
     container_name: radarranime
     hostname: radarranime
     restart: unless-stopped
@@ -105,14 +109,11 @@ services:
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ}
-      - IMPROVE_QUEUE_RESPONSIVENESS=true
-      - DISABLE_MEDIA_COVER_CACHE=true
       - UMASK_SET=002
     volumes:
-      - /mnt/Docker/Apps/RadarrAnime:/config
+      - /mnt/Nova/RadarrAnime:/config
       - /mnt/Abyss:/data:rslave
       - /altmount:/altmount:rslave
-      - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 20123:7979
@@ -140,16 +141,13 @@ services:
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ}
-#      - IMPROVE_QUEUE_RESPONSIVENESS=true
-#      - DISABLE_MEDIA_COVER_CACHE=true
       - UMASK_SET=002
     volumes:
-      - /mnt/Docker/Apps/Sonarr:/config
+      - /mnt/Nova/Sonarr:/config
       - /mnt/Abyss:/data:rslave
       - /altmount:/altmount:rslave
       - sonarr-custom-cont-init:/custom-cont-init.d
       - sonarr-cont-init:/etc/cont-init.d
-      - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 20048:8989
@@ -177,17 +175,13 @@ services:
       - PUID=${PUID}
       - PGID=${PGID}
       - TZ=${TZ}
-#      - IMPROVE_QUEUE_RESPONSIVENESS=true
-#      - DISABLE_MEDIA_COVER_CACHE=true
-#      - FIX_ANIME_SEASON_SEARCH=true
       - UMASK_SET=002
     volumes:
-      - /mnt/Docker/Apps/SonarrAnime:/config
+      - /mnt/Nova/SonarrAnime:/config
       - /mnt/Abyss:/data:rslave
       - /altmount:/altmount:rslave
       - sonarr-custom-cont-init:/custom-cont-init.d
       - sonarr-cont-init:/etc/cont-init.d
-      - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 20148:9191
@@ -199,30 +193,6 @@ services:
       timeout: 10s
     labels:
       - "com.centurylinklabs.watchtower.depends-on=postgres"
-
-#  clonarr:
-#    image: ghcr.io/prophetse7en/clonarr:dev
-#    container_name: clonarr
-#    hostname: clonarr
-#    restart: unless-stopped
-#    networks:
-#      - bunni_network
-#    depends_on:
-#      - sonarr
-#      - radarr
-#      - prowlarr
-#    environment:
-#      - PUID=${PUID}
-#      - PGID=${PGID}
-#      - TZ=${TZ}
-#    volumes:
-#      - /mnt/Docker/Apps/Clonarr:/config
-#      - /etc/timezone:/etc/timezone:ro
-#      - /etc/localtime:/etc/localtime:ro
-#    ports:
-#      - 20044:6060
-#    labels:
-#      - "com.centurylinklabs.watchtower.depends-on=sonarr,radarr,prowlarr"
 
   houndarr:
     image: ghcr.io/av1155/houndarr:latest
@@ -241,13 +211,29 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
     volumes:
-      - /mnt/Docker/Apps/Houndarr:/data
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/Houndarr:/data
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 21044:8877
     labels:
       - "com.centurylinklabs.watchtower.depends-on=sonarr,sonarranime,radarr,radarranime"
+
+  arr-mcp:
+    image: ghcr.io/bardesss/arr-mcp:latest
+    container_name: arr-mcp
+    hostname: arr-mcp
+    restart: unless-stopped
+    networks:
+      - bunni_network
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - /mnt/Nova/Arr-MCP:/config
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - 20037:6060
 
 networks:
   bunni_network:

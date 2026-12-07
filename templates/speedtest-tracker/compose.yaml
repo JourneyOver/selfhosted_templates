@@ -24,8 +24,7 @@ services:
       - SPEEDTEST_SERVERS=${SPEEDTEST_SERVERS}
       - PRUNE_RESULTS_OLDER_THAN=${PRUNE_RESULTS_OLDER_THAN}
     volumes:
-      - /mnt/Docker/Apps/SpeedtestTracker/config:/config
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/SpeedtestTracker:/config
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 20040:80

@@ -16,14 +16,13 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       - POSTGRES_DB=postgres
     volumes:
-      - /mnt/Docker/Apps/PostgreSQL:/var/lib/postgresql/data
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/PostgreSQL:/var/lib/postgresql/data
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 20050:5432
 
   databasus:
-    image: ghcr.io/databasus/databasus:v3.64.0
+    image: ghcr.io/databasus/databasus:v3.74.0
     container_name: databasus
     hostname: databasus
     restart: unless-stopped
@@ -38,8 +37,7 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
     volumes:
-      - /mnt/Docker/Apps/Databasus:/databasus-data
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/Databasus:/databasus-data
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 20125:4005

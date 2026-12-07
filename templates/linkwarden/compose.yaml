@@ -17,8 +17,7 @@ services:
       - NEXTAUTH_URL_INTERNAL=http://localhost:3000
       - NEXT_PUBLIC_DISABLE_REGISTRATION=${NEXT_PUBLIC_DISABLE_REGISTRATION}
     volumes:
-      - /mnt/Docker/Apps/Linkwarden/data:/data/data
-      - /etc/timezone:/etc/timezone:ro
+      - /mnt/Nova/Linkwarden:/data/data
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 20035:3000

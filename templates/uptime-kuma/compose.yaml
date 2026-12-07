@@ -1,7 +1,7 @@
 services:
 
   uptime-kuma:
-    image: ghcr.io/louislam/uptime-kuma:2-slim
+    image: ghcr.io/louislam/uptime-kuma:beta-slim
     container_name: uptime-kuma
     hostname: uptime-kuma
     restart: unless-stopped
@@ -10,9 +10,8 @@ services:
     environment:
       - TZ=${TZ}
     volumes:
-      - /mnt/Docker/Apps/UptimeKuma:/app/data
+      - /mnt/Nova/UptimeKuma:/app/data
       - /var/run/docker.sock:/var/run/docker.sock:ro
-      - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 20057:3001

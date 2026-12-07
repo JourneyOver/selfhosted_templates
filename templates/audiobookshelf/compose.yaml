@@ -12,11 +12,10 @@ services:
       - PGID=${PGID}
       - TZ=${TZ}
     volumes:
+      - /mnt/Nova/Audiobookshelf/metadata:/metadata
+      - /mnt/Nova/Audiobookshelf/config:/config
       - /mnt/Abyss/Media/Audiobooks:/audiobooks
       - /mnt/Abyss/Media/Podcasts:/podcasts
-      - /mnt/Docker/Apps/Audiobookshelf/metadata:/metadata
-      - /mnt/Docker/Apps/Audiobookshelf/config:/config
-      - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:
       - 21026:80

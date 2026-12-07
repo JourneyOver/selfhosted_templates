@@ -1,10 +1,11 @@
 volumes:
-  altmount:
+  altmount-metadata:
+    name: altmount-metadata
 
 services:
 
   altmount:
-    image: ghcr.io/drondeseries/altmount:dev # https://github.com/drondeseries/altmount/commit/a31b1058d723e4374787ada4d81fb04768734ff0
+    image: ghcr.io/kipsilabs/altmount:dev_20261129-0443 # https://github.com/kipsilabs/altmount/commit/a5d00bde9fb01e02223408425b0bf144d486849b
     container_name: altmount
     hostname: altmount
     restart: unless-stopped
@@ -23,11 +24,9 @@ services:
     devices:
       - /dev/fuse:/dev/fuse:rwm
     volumes:
-      - /mnt/Docker/Apps/AltMount:/config
+      - /mnt/Nova/AltMount:/config
       - /altmount:/altmount:rshared
-      - /mnt/Abyss/altmountcache:/cache
-      - altmount:/metadata
-      - /etc/timezone:/etc/timezone:ro
+      - altmount-metadata:/metadata
       - /etc/localtime:/etc/localtime:ro
       - /var/run/docker.sock:/var/run/docker.sock
     security_opt:
